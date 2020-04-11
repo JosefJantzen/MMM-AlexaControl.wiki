@@ -1,7 +1,7 @@
 Here is an example configuration for the MMM-AlexaControl module. I think then it's easier to understand. You can skip to the parts you don't understand.
 ## Content
-[Installation]()<br>
-[Configuration]()
+[Installation](https://github.com/JoChef2/MMM-AlexaControl/wiki/Example-configuration#installation)<br>
+[Configuration](https://github.com/JoChef2/MMM-AlexaControl/wiki/Example-configuration#configuration)
 
 ### Installation
 1. Open a new terminal.
@@ -49,8 +49,8 @@ npm install
       b. If it not works run the command : ` tvservice --off` <br>
       c. If that works run the command: `tvservice --preferred` to turn the monitor on and set `vcgencmd` to `"tvservice"`. Then skip to step seven. <br>
       d. If both commands doesn't work for you you have two possibilities. <br>
-      a) Search for a working command and create an issue or pull request. So I can add it. <br>
-      b) Use the module [MMM-SleepWake](https://github.com/sdetweil/MMM-SleepWake). For that set the option to `"hide"` <br>
+      1. Search for a working command and create an issue or pull request. So I can add it. <br>
+      2. Use the module [MMM-SleepWake](https://github.com/sdetweil/MMM-SleepWake). For that set the option to `"hide"` <br>
 7. If you want to use more then one mirror with this module you have to follow these steps: <br>
    1. Set an individual `deviceName` e.g. `deviceName: "bathroom mirror"` <br>
    2. You have to change the `startPort`. Every devices has it's own port. If the startPort is set to 11000 the ports 10900 - 11200 are reserved. So for every mirror increase the startPort by 1000. So your second has the `startPort: 12000` and so on.
