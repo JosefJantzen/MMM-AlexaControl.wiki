@@ -45,8 +45,12 @@ npm install
    1. There are two different commands to toggle the monitor. For me only one worked. So you have to test them.
    2. Open a SSH connection to this because if the monitor is black you can't turn it on.
    3. Run the following command: `vcgencmd display_power 0`<br>
-      a. If it works run the command: `vcgencmd display_power 1 ` to turn the monitor on and set `vcgencmd` to true. Then skip to step seven. <br>
+      a. If it works run the command: `vcgencmd display_power 1 ` to turn the monitor on and set `vcgencmd` to `"vcgencmd"`. Then skip to step seven. <br>
       b. If it not works run the command : ` tvservice --off` <br>
-      c. If that works run the command: `tvservice --preferred` to turn the monitor on and set `vcgencmd` to false. Then skip to step seven. <br>
-      d. If both commands doesn't work for you you should search for working commands. If you find one you can create an issues and I will add the command. <br>
-7.
+      c. If that works run the command: `tvservice --preferred` to turn the monitor on and set `vcgencmd` to `"tvservice"`. Then skip to step seven. <br>
+      d. If both commands doesn't work for you you have two possibilities. <br>
+      a) Search for a working command and create an issue or pull request. So I can add it. <br>
+      b) Use the module [MMM-SleepWake](https://github.com/sdetweil/MMM-SleepWake). For that set the option to `"hide"` <br>
+7. If you want to use more then one mirror with this module you have to follow these steps: <br>
+   1. Set an individual `deviceName` e.g. `deviceName: "bathroom mirror"` <br>
+   2. You have to change the `startPort`. Every devices has it's own port. If the startPort is set to 11000 the ports 10900 - 11200 are reserved. So for every mirror increase the startPort by 1000. So your second has the `startPort: 12000` and so on.
