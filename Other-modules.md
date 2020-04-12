@@ -2,7 +2,7 @@ Here are examples for a lot of modules. <br>
 
 It's very easy to use the examples. You have to do only two things after you copied the examples in your config.
 1. Set the Name of the device
-2. Change the Port. You should beginn with port 12000 and count for every device up. Or if you changed the `startPort` begin 1000 over your `startPort`.
+2. Change the Port. You should beginn with port 11100 and count for every device up. Or if you changed the `startPort` begin 1000 over your `startPort`.
 3. (optional) Create routines in your Alexa app. That's often very helpful if you don't want to say turn on or off or you want so switch more then one device with one voice command.
 
 ## Modules
