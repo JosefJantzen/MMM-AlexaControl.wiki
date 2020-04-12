@@ -1,4 +1,4 @@
-Here are examples for a lot of modules. <br><br>
+Here are examples for a lot of modules. <br>
 
 It's very easy to use the examples. You have to do only two things after you copied the examples in you config.
 1. Set the Name of the devices
