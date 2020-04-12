@@ -3,14 +3,93 @@ Here are examples for a lot of modules. <br><br>
 It's very easy to use the examples. You have to do only two things after you copied the examples in you config.
 1. Set the Name of the devices
 2. Change the Port. You should beginn with port 12000 and count for every devices up. Or if you changed the `startPort` begin 1000 over the `startPort`.
+3. (optional) Create routines in your Alexa app. That's often very helpful if you don't want to say turn on or off or you want so switch more then one device with one voice command.
 
 ## Modules
-[MMM-pages]() <br>
-[MMM-Podcast2]() <br>
-[MMM-SleepWake]() <br>
+[MMM-CalendarExt2]() <br>
+[MMM-pages](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-pages) <br>
+[MMM-Podcast2](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-podcast2) <br>
+[MMM-SleepWake](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-sleepwake) <br>
+
+### [MMM-CalendarExt2](https://github.com/eouia/MMM-CalendarExt2)
+There are four possible device types:
+1. [Next scene]() <br>
+2. [Previous scene]() <br>
+3. [Specific scene]() <br>
+4. [Switch between scenes]() <br>
+
+#### Next scene
+````js
+notifications:[
+    {
+        name: 'Next calendar scene',
+        port: <Your Port>,
+        OnOff: false,
+        notification: ["CALEXT2_SCENE_NEXT", 'null']
+    }
+]
+````
+
+#### Previous scene
+````js
+notifications:[
+    {
+        name: 'Previous calendar scene',
+        port: <Your Port>,
+        OnOff: false,
+        notification: ["CALEXT2_SCENE_PREVIOUS", 'null']
+    }
+]
+````
+
+#### Specific scene
+You can change the scene with the name of the scene or the id.
+
+##### 1. ID: 
+The ids begin with 0. You have to set the id you want.
+````js
+notifications:[
+    {
+        name: '<Your Name>',
+        port: <Your Port>,
+        OnOff: false,
+        notification: ["CALEXT2_SCENE_CHANGE", {type:"id", key:<Your ID>}]
+    }
+]
+````
+
+##### 2. Name: 
+You have to set the name of the scene you want to change.
+````js
+notifications:[
+    {
+        name: '<Your Name>',
+        port: <Your Port>,
+        OnOff: false,
+        notification: ["CALEXT2_SCENE_CHANGE", {type:"name", key:"<Your scene name>"}]
+    }
+]
+````
+#### Switch between scenes
+You can change between two scenes like this: <br>
+Currently scene 1 is shown. When you say "Alexa turn on scene 2" scene 2 is shown. Then you now say "Alexa turn of scene 2, scene 1 is shown. <br>
+To configure that first you have to set the types for the scenes. The first array is on and the second off. Then you can set the name or id.
+````js
+notifications: [
+    {
+        name: '<Your Name>',
+        port: <Your Port>,
+        OnOff: true,
+        notification: [
+            ["CALEXT2_SCENE_CHANGE", "{type:"<The type></The>", key:"<Your scene name or id>"}"],
+            ["CALEXT2_SCENE_CHANGE", {type:"<The type></The>", key:"<Your scene name or id>"}]
+        ]
+    }
+]
+````
 
 ### [MMM-pages](https://github.com/edward-shen/MMM-pages)
-You have to do only one thing to integrate this module. Set the number of pages you have in the config like this: `pages: 3`
+You have to do only one thing to integrate this module. Set the number of pages you have in the config like this: `pages: 3`. Then the module will create a device for every page.
 
 ### [MMM-Podcast2](https://github.com/Ax-LED/MMM-Podcast2)
 With my module you can use MMM-Podcast2 without MMM-Remote-Control. You have to set a notification like this:
@@ -20,7 +99,7 @@ notifications:[
         name: '<Your Name>',
         port: <Your Port>,
         OnOff: false,
-        notification: ["BUTTON_PRESSED_LONG", "action"]
+        notification: ["BUTTON_PRESSED_LONG", 'payload']
     }
 ]
 ````
