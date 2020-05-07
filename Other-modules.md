@@ -17,6 +17,7 @@ There are four possible device types:
 2. [Previous scene](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#previous-scene) <br>
 3. [Specific scene](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#specific-scene) <br>
 4. [Switch between scenes](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#switch-between-scenes) <br>
+5. [MMM-Pages with MMM-CalendarExt2]()<br>
 
 #### Next scene
 ````js
@@ -87,6 +88,25 @@ notifications: [
     }
 ]
 ````
+#### MMM-Pages with MMM-CalendarExt2
+If you want to use [MMM-CalendarExt2](https://github.com/eouia/MMM-CalendarExt2) with [MMM-Pages](https://github.com/edward-shen/MMM-pages) you have to add some things to the config of [MMM-CalendarExt2](https://github.com/eouia/MMM-CalendarExt2). You found them [here](https://github.com/eouia/MMM-CalendarExt2/wiki/Tip:-Sync-with-MMM-Pages.) and [here](https://github.com/eouia/MMM-CalendarExt2/wiki/3.-Usage#user-defined-notification-trigger). I think the first one has everybody who uses both modules, but the second one is also necessary if you want to change the page with my module. So here is the full notification array you have to add to the [MMM-CalendarExt2](https://github.com/eouia/MMM-CalendarExt2) config:
+````js
+notifications: {
+    "PAGE_INCREMENT": {
+        exec: "sceneNext",
+    },
+    "PAGE_DECREMENT": {
+        exec: "scenePrevious",
+    },
+    "PAGE_CHANGED": {
+        exec: "changeSceneById",
+        payload: (payload) => {
+            return payload
+        }
+    }
+},
+````
+**Note:** You need for every page a scene like it's described on the [first page](https://github.com/eouia/MMM-CalendarExt2/wiki/Tip:-Sync-with-MMM-Pages.).
 
 ### [MMM-pages](https://github.com/edward-shen/MMM-pages)
 You have to do only one thing to integrate this module. Set the number of pages you have in the config like this: `pages: 3`. Then the module will create a device for every page. If you want to show the next or previous page you should use the following devices.
