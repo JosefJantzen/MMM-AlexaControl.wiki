@@ -1,4 +1,4 @@
-Here is an example configuration for the MMM-AlexaControl module. I think then it's easier to understand. You can skip to the parts you don't understand.
+Here is an example configuration for the MMM-AlexaControl module. I think then it's easier to understand.
 ## Content
 [Installation](https://github.com/JoChef2/MMM-AlexaControl/wiki/Example-configuration#installation)<br>
 [Configuration](https://github.com/JoChef2/MMM-AlexaControl/wiki/Example-configuration#configuration)
