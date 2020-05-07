@@ -7,7 +7,7 @@ It's very easy to use the examples. You have to do only two things after you cop
 
 ## Modules
 [MMM-CalendarExt2](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-calendarext2) <br>
-[MMM-pages](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-pages) <br>
+[MMM-Pages](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-pages) <br>
 [MMM-Podcast2](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-podcast2) <br>
 [MMM-SleepWake](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-sleepwake) <br>
 
