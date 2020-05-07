@@ -54,3 +54,4 @@ npm install
 7. If you want to use more then one mirror with this module you have to follow these steps: <br>
    1. Set an individual `deviceName` e.g. `deviceName: "bathroom mirror"` <br>
    2. You have to change the `startPort`. Every devices has it's own port. If the startPort is set to 11000 the ports 10900 - 11200 are reserved. So for every mirror increase the startPort by 1000. So your second has the `startPort: 12000` and so on.
+8. If you want to use other modules with this module, look on the [other modules](https://github.com/JoChef2/MMM-AlexaControl/wiki/Other-modules#mmm-pages-with-mmm-calendarext2) page for examples.
