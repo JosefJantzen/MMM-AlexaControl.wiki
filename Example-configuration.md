@@ -48,9 +48,10 @@ npm install
       a. If it works run the command: `vcgencmd display_power 1 ` to turn the monitor on and set `vcgencmd` to `"vcgencmd"`. Then skip to step seven. <br>
       b. If it not works run the command : ` tvservice --off` <br>
       c. If that works run the command: `tvservice --preferred` to turn the monitor on and set `vcgencmd` to `"tvservice"`. Then skip to step seven. <br>
-      d. If both commands doesn't work for you you have two possibilities. <br>
+      d. If all commands doesn't work for you you have three possibilities. <br>
       1. Search for a working command and create an issue or pull request. So I can add it. <br>
       2. Use the module [MMM-SleepWake](https://github.com/sdetweil/MMM-SleepWake). For that set the option to `"hide"` <br>
+      3. You can use cec-client. You can install it with the command `sudo apt-get install cec-utils`. Then you should test if it founds a device with `cec-client -l`. If not you should use one of the other steps. If it works test it with the following commands: `echo 'standby 0' | cec-client -s -d 1` and `echo 'on 0' | cec-client -s -d 1`. If it doesn't work use one the other steps. If it works set `vcgencmd` to `"cec-client"`.
 7. If you want to use more then one mirror with this module you have to follow these steps: <br>
    1. Set an individual `deviceName` e.g. `deviceName: "bathroom mirror"` <br>
    2. You have to change the `startPort`. Every devices has it's own port. If the startPort is set to 11000 the ports 10900 - 11200 are reserved. So for every mirror increase the startPort by 1000. So your second has the `startPort: 12000` and so on.
